@@ -17,6 +17,9 @@ pub struct Config{
     #[serde(default="default_input")]
     pub input:String,
 
+    #[serde(default="default_input_column")]
+    pub input_column:usize,
+
     #[serde(default="default_output")]
     pub output:String,
 
@@ -44,6 +47,7 @@ pub fn read_config()->Result<Config, Box<dyn std::error::Error>>{
     Ok(config)
 }
 const STEP:u16=2; //每组的列数
+const INPUT_COLUMN:usize=2;
 const SPACE:u16=1; //空格数
 const FONT_SIZE:i32=24;
 const COLUMN_WIDTH:i32=15;
@@ -52,6 +56,7 @@ const ROW_HEIGHT:i32=40;
 
 const fn default_step()->u16{STEP}
 fn default_input()->String{String::from("data.xlsx")}
+const fn default_input_column()->usize{INPUT_COLUMN}
 fn default_output()->String{String::from("output.xlsx")}
 const fn default_space()->u16{SPACE}
 const fn default_font_size()->i32{FONT_SIZE}

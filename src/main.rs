@@ -24,7 +24,7 @@ fn main() {
     let ws_in = wb_in.worksheet_range("Sheet1").unwrap();
     let mut names:Vec<String>=Vec::with_capacity(total as usize);
     for i in 0..total{
-        let name=ws_in.get((i as usize +2,2))
+        let name=ws_in.get((i as usize +2,config.input_column))
             .unwrap().as_string().unwrap();
         if config.exclude.contains(&name) {continue;}
         names.push(name);

@@ -8,6 +8,5 @@
 
 ## 配置项
 
-想让程序正确运行,必须正确地在seat.exe的相同目录中
-config.toml文件填写配置项
+在和seat.exe同目录中的config.toml正确填写配置项,程序才能正常执行
 配置项详见[配置项说明](docs/configuration.md)

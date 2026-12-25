@@ -17,6 +17,15 @@ fn main() {
             }
     };
 
+    if config.exclude.len()>config.total as usize 
+        -config.row as usize 
+        *config.column as usize
+    {
+        log::elog("error:","排除的人过多");
+        log::pause();
+        std::process::exit(1);
+    }
+
     //读入文件
     let names: Vec<String>={
         match read_from_workbook(&config){

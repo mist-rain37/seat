@@ -17,8 +17,14 @@ pub struct Config{
     #[serde(default="default_input")]
     pub input:String,
 
+    #[serde(default="default_input_sheet")]
+    pub input_sheet:String,
+
     #[serde(default="default_input_column")]
     pub input_column:usize,
+
+    #[serde(default="default_input_skip")]
+    pub input_skip:usize,
 
     #[serde(default="default_output")]
     pub output:String,
@@ -49,6 +55,7 @@ pub fn read_config()
 }
 const STEP:u16=2; //每组的列数
 const INPUT_COLUMN:usize=2;
+const INPUT_SKIP:usize=2;
 const SPACE:u16=1; //空格数
 const FONT_SIZE:i32=24;
 const COLUMN_WIDTH:i32=15;
@@ -57,7 +64,9 @@ const ROW_HEIGHT:i32=40;
 
 const fn default_step()->u16{STEP}
 fn default_input()->String{String::from("data.xlsx")}
+fn default_input_sheet()->String{String::from("Sheet1")}
 const fn default_input_column()->usize{INPUT_COLUMN}
+const fn default_input_skip()->usize{INPUT_SKIP}
 fn default_output()->String{String::from("output.xlsx")}
 const fn default_space()->u16{SPACE}
 const fn default_font_size()->i32{FONT_SIZE}

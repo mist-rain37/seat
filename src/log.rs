@@ -14,7 +14,7 @@ pub fn log(antecedent:&str,content:&str){
 }
 
 ///输出失败或错误日志
-pub fn elog(antecedent:&str,content:&str){
+pub fn elog<T:std::fmt::Display>(antecedent:&str,content:T){
     eprintln!("{} {content}",
         style(antecedent)
         .with(Color::Red)

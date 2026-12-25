@@ -41,7 +41,8 @@ pub struct StyleConfig{
     pub row_height:i32,
 }
 
-pub fn read_config()->Result<Config, Box<dyn std::error::Error>>{
+pub fn read_config()
+    ->Result<Config, Box<dyn std::error::Error>>{
     let content=std::fs::read_to_string("config.toml")?;
     let config: Config = toml::from_str(&content)?;
     Ok(config)
